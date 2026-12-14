@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loom</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e8643c'/><path d='M9 8v16h14' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <span class="logo">L</span><span>Loom</span>
+        <button class="icon-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">◐</button>
+      </div>
+      <button class="search-trigger" id="open-palette">
+        <span>Search or jump to…</span><kbd>⌘K</kbd>
+      </button>
+      <nav id="filters" aria-label="Filter items">
+        <button data-filter="all" class="active"><i>▦</i>Everything</button>
+        <button data-filter="doc"><i>✎</i>Docs</button>
+        <button data-filter="pdf"><i>▤</i>PDFs</button>
+        <button data-filter="chat"><i>✦</i>AI chats</button>
+        <button data-filter="channel"><i>#</i>Channels</button>
+        <button data-filter="tasks"><i>☑</i>Tasks</button>
+      </nav>
+      <div class="new-row">
+        <button class="primary" id="new-btn">＋ New</button>
+        <label class="ghost upload" title="Import PDF">⇪ PDF<input type="file" id="upload-input" accept="application/pdf" multiple hidden></label>
+      </div>
+      <div class="list-header"><span id="list-title">Everything</span><span id="list-count"></span></div>
+      <ul id="item-list" role="listbox"></ul>
+      <footer class="sidebar-footer">
+        <button class="ghost" id="settings-btn">⚙ Settings</button>
+        <span id="ai-status" class="ai-status"></span>
+      </footer>
+    </aside>
+    <main id="panes"></main>
+  </div>
+
+  <div id="palette" class="overlay" hidden>
+    <div class="palette-box" role="dialog" aria-label="Command palette">
+      <input id="palette-input" placeholder="Search everything, or type a command…" autocomplete="off">
+      <ul id="palette-results"></ul>
+      <div class="palette-hint"><span>↑↓ navigate</span><span>↵ open</span><span>⇧↵ open in split</span><span>esc close</span></div>
+    </div>
+  </div>
+
+  <div id="new-menu" class="overlay" hidden>
+    <div class="menu-box">
+      <button data-new="doc">✎ <b>Document</b><small>Markdown notes with [[links]]</small></button>
+      <button data-new="chat">✦ <b>AI chat</b><small>Ask Claude about your workspace</small></button>
+      <button data-new="channel"># <b>Channel</b><small>A message thread</small></button>
+      <button data-new="tasks">☑ <b>Task list</b><small>Checklist with due dates</small></button>
+      <button data-new="pdf">▤ <b>Import PDF</b><small>View, annotate and ask AI</small></button>
+    </div>
+  </div>
+
+  <div id="drop-zone" hidden><div>Drop PDFs to import</div></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
